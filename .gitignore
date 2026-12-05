@@ -31,3 +31,6 @@ public/LEIA-ME.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# config local de agentes (contém chave de API; NÃO versionar)
+.codex/
