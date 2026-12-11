@@ -20,9 +20,20 @@ export function Silk() {
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const g = c.getContext("webgl");
+    const fallback = () => {
+      c.style.background = "radial-gradient(ellipse 70% 60% at 30% 25%,#1c1c1c,#060606 60%,#000 85%)";
+    };
+    const g = c.getContext("webgl", { antialias: false, powerPreference: "low-power" });
     if (!g) {
-      c.style.background = "radial-gradient(ellipse at 30% 20%,#1a1a1a,#000 70%)";
+      fallback();
+      return;
+    }
+    // Sem GPU (renderização por software: SwiftShader/llvmpipe) o shader trava
+    // a CPU; nesse caso fica o degradê parado.
+    const dbg = g.getExtension("WEBGL_debug_renderer_info");
+    const renderer = dbg ? String(g.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "";
+    if (/swiftshader|llvmpipe|software|basic render/i.test(renderer)) {
+      fallback();
       return;
     }
     const sh = (type: number, src: string) => {
@@ -57,9 +68,11 @@ export function Silk() {
       my = 1 - e.clientY / window.innerHeight;
     };
     const resize = () => {
-      const d = Math.min(window.devicePixelRatio, 1.5);
-      c.width = window.innerWidth * d;
-      c.height = window.innerHeight * d;
+      // A seda é um desfoque suave: renderizar em ~40% da tela e o CSS estica.
+      // Corta ~85% do trabalho da GPU sem diferença visível.
+      const d = 0.4;
+      c.width = Math.max(1, Math.round(window.innerWidth * d));
+      c.height = Math.max(1, Math.round(window.innerHeight * d));
       g.viewport(0, 0, c.width, c.height);
       if (red) draw();
     };
@@ -87,13 +100,27 @@ export function Silk() {
     const onLost = (e: Event) => {
       e.preventDefault();
       cancelAnimationFrame(raf);
-      c.style.background = "radial-gradient(ellipse at 30% 20%,#1a1a1a,#000 70%)";
+      fallback();
     };
     c.addEventListener("webglcontextlost", onLost);
     resize();
-    if (!red) raf = requestAnimationFrame(frame);
+    draw(); // 1º quadro parado já no carregamento
+    // Só começa a animar depois que a página carregou (não disputa com o 1º paint).
+    let startT = 0;
+    let alive = true;
+    const start = () => {
+      if (alive && !red) raf = requestAnimationFrame(frame);
+    };
+    const onLoad = () => {
+      if (alive) startT = window.setTimeout(start, 600);
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
 
     return () => {
+      alive = false;
+      window.removeEventListener("load", onLoad);
+      clearTimeout(startT);
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("resize", resize);
