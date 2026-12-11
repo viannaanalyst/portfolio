@@ -37,7 +37,7 @@ export const profile = {
   github: "https://github.com/viannaanalyst",
   whatsapp: "https://wa.me/5522999324704",
   // Caminho do PDF do currículo (ex.: "/curriculo.pdf" em public/). Vazio = botões escondidos.
-  resume: "",
+  resume: "/Curriculo-Gabriel-Vianna.pdf",
 } as const;
 
 export const navLinks = [
