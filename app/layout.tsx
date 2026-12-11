@@ -9,7 +9,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], varia
 const title = `${profile.name} · ${profile.title}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gabrielvianna.vercel.app"),
+  metadataBase: new URL("https://gabrielvianna.com.br"),
   title,
   description: profile.description,
   alternates: { canonical: "/" },
