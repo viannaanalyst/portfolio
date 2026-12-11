@@ -9,16 +9,25 @@ const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], varia
 const title = `${profile.name} · ${profile.title}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gabrielvianna.vercel.app"),
   title,
   description: profile.description,
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description: profile.description,
     type: "website",
     locale: "pt_BR",
     siteName: profile.name,
+    url: "/",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${profile.name} · Dados & Automação` }],
   },
-  twitter: { card: "summary", title, description: profile.description },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: profile.description,
+    images: ["/og.jpg"],
+  },
 };
 
 export const viewport: Viewport = {
