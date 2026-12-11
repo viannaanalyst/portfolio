@@ -1,449 +1,454 @@
 /**
  * ──────────────────────────────────────────────────────────────────────────
- *  CONTEÚDO DO PORTFÓLIO  —  edite SOMENTE este arquivo para atualizar o site.
- *  Nada aqui contém dados confidenciais: todos os cases foram sanitizados
- *  (sem credenciais, IDs reais, nomes de clientes ou valores reais).
+ *  CONTEÚDO DO PORTFÓLIO  —  edite este arquivo para atualizar os textos.
+ *  Os dados de commits ficam em content/commits.json
+ *  (gerado por scripts/gerar-commits.py).
+ *  Nos projetos da inChurch, números e nomes das telas são fictícios.
  * ──────────────────────────────────────────────────────────────────────────
  */
 
 export const profile = {
+  firstName: "Gabriel",
+  lastName: "Vianna",
   name: "Gabriel Vianna",
-  role: "Analista de Dados & Automação",
-  // Frases que alternam no efeito de digitação do hero. Edite à vontade.
+  title: "Dados & Automação",
+  description:
+    "Analista de dados e automação no Rio de Janeiro. Fluxos em n8n, Python e RPA que eliminam o trabalho repetitivo, e dashboards em Power BI que viram decisão.",
+  // Frases do efeito de digitação do hero.
   roles: [
-    "Analista de Dados",
-    "Especialista em n8n",
-    "Automação com Python",
-    "Power BI & SQL",
-    "RPA & Integração de APIs",
+    "Analista de Dados & BI",
+    "Automação com n8n",
+    "Python · Pandas · FastAPI",
+    "RPA com Playwright",
+    "Power BI · SQL · BigQuery",
   ],
-  // Frase de impacto do topo. Mude à vontade.
-  headline: "Transformo processos manuais em pipelines que rodam sozinhos.",
-  subheadline:
-    "Especialista em Business Intelligence e automação. Construo fluxos com n8n, Python e RPA que eliminam trabalho repetitivo e dashboards que viram decisão.",
+  lead: { before: "Transformo processos manuais em ", em: "pipelines que rodam sozinhos." },
+  sub: "Dados e automação de ponta a ponta: fluxos em n8n, Python e RPA que eliminam o trabalho repetitivo, e dashboards em Power BI que viram decisão.",
+  meta: [
+    { label: "Hoje:", value: "inChurch · BI & Automação" },
+    { label: "Base:", value: "Rio de Janeiro" },
+  ],
+  introTagline: "dados · automação · BI",
   location: "Rio de Janeiro, Brasil",
-  // Salve sua foto em /public com este nome. Deixe "" para esconder.
   photo: "/perfil.jpg",
+  photoCaption: "Rio de Janeiro · BR",
   email: "gabrielmlvianna@gmail.com",
-  phone: "+55 22 99932-4704",
   linkedin: "https://www.linkedin.com/in/viannadev/",
-  // Deixe "" para esconder. Quando criar repos públicos sanitizados, cole aqui.
-  github: "",
-  // Áreas de atuação exibidas no topo (sem expor números).
-  focus: [
-    {
-      key: "automation",
-      title: "Automação & RPA",
-      desc: "Fluxos em n8n, Python e RPA que eliminam o trabalho repetitivo.",
-    },
-    {
-      key: "bi",
-      title: "Business Intelligence",
-      desc: "Dashboards e modelagem em Power BI, DAX e SQL para a decisão.",
-    },
-    {
-      key: "ai",
-      title: "Integração & IA",
-      desc: "APIs, webhooks e IA conectando sistemas e documentos.",
-    },
-  ],
+  github: "https://github.com/viannaanalyst",
+  whatsapp: "https://wa.me/5522999324704",
+  // Caminho do PDF do currículo (ex.: "/curriculo.pdf" em public/). Vazio = botões escondidos.
+  resume: "",
 } as const;
+
+export const navLinks = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#entrego", label: "Como eu entrego" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#contato", label: "Contato" },
+];
+
+export const footerLinks = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#entrego", label: "Como eu entrego" },
+  { href: "#projetos", label: "Projetos" },
+  { href: "#experiencia", label: "Experiência" },
+  { href: "#contribuicoes", label: "Contribuições" },
+];
 
 export const about = {
+  kicker: "Sobre",
+  title: { before: "Eu tiro o trabalho ", muted: "manual", after: " do caminho." },
   paragraphs: [
-    "Trabalho na fronteira entre dados e automação: identifico o processo manual que consome horas do time e o transformo em um fluxo que roda sozinho, com validação, log e zero retrabalho.",
-    "Minha base é Business Intelligence, com domínio de Power BI, DAX, ETL e SQL (SQL Server, PostgreSQL, BigQuery). Mas o que mais gosto é orquestrar: n8n integrando APIs, Python automatizando o que ninguém quer fazer na mão, e RPA resolvendo o que não tem API.",
-    "Já entreguei desde dashboards analíticos em órgãos públicos até microsserviços de automação com IA e RPA em sistemas jurídicos. O fio condutor é sempre o mesmo: dado confiável, processo enxuto, decisão mais rápida.",
+    "Trabalho na fronteira entre dados e automação: encontro o processo que consome horas do time e transformo num fluxo que roda sozinho, com validação, log e zero retrabalho.",
+    "A base é Business Intelligence (Power BI, DAX, SQL, BigQuery). O que mais gosto é orquestrar: n8n integrando APIs, Python fazendo o que ninguém quer fazer na mão, e RPA resolvendo o que não tem API.",
   ],
-} as const;
-
-export type SkillGroup = {
-  label: string;
-  tag: string;
-  items: string[];
 };
 
-export const skills: SkillGroup[] = [
+/* ───────────── Hero: card do pipeline ───────────── */
+
+export const pipeline = {
+  title: "Pipeline de vendas",
+  chip: "produção",
+  idle: "agendado 07:00",
+  nodes: [
+    { x: 95, y: 62, icon: "hook", title: "Webhook", idle: "aguardando", done: "pedido recebido" },
+    { x: 280, y: 62, icon: "py", title: "Python", idle: "pandas", done: "12.480 linhas" },
+    { x: 465, y: 62, icon: "chk", title: "Validação", idle: "regras", done: "37 corrigidos" },
+    { x: 465, y: 188, icon: "db", title: "BigQuery", idle: "carga", done: "gravado · 0,8s" },
+    { x: 280, y: 188, icon: "bi", title: "Power BI", idle: "refresh", done: "atualizado" },
+    { x: 95, y: 188, icon: "msg", title: "WhatsApp", idle: "aviso", done: "time avisado" },
+  ],
+  records: 12480,
+  runsToday: 143,
+  spark: [40, 55, 35, 60, 48, 70, 52, 66, 44, 58, 72, 50, 62, 80, 57, 68, 75, 61, 83, 70, 77, 90, 72, 64],
+};
+
+/* ───────────── Como eu entrego (bento) ───────────── */
+
+export const delivery = {
+  kicker: "Como eu entrego",
+  title: { before: "Do processo manual ", muted: "ao fluxo no ar." },
+  text: "Dados e automação de ponta a ponta: código, integrações, painéis, robôs e IA trabalhando juntos.",
+  cards: {
+    editor: {
+      title: "Automação com Python e SQL",
+      text: "ETL, validação e cargas agendadas, com código versionado e log de cada execução.",
+    },
+    services: {
+      title: "Integrações e APIs",
+      text: "Sistemas conversando por API REST, webhooks e filas, orquestrados no n8n.",
+    },
+    dashboard: {
+      title: "Dashboards e BI",
+      text: "Indicadores no Power BI e no Streamlit que viram decisão, não só gráfico.",
+    },
+    rpa: {
+      title: "RPA e robôs",
+      text: "Robôs em Playwright para sistemas sem API: certificado digital, 2FA e upload.",
+    },
+    ia: {
+      title: "IA e documentos",
+      text: "OCR e LLMs lendo PDFs e devolvendo dados estruturados, prontos para o banco.",
+    },
+  },
+};
+
+/**
+ * Arquivos do editor. Marcação: [k]palavra-chave[/] [s]string[/] [f]função[/]
+ * [n]decorator[/] e linhas que começam com [c] são comentário.
+ */
+export const editorFiles = [
   {
-    label: "BI & Visualização",
-    tag: "viz",
-    items: ["Power BI", "DAX", "Power Query", "Qlik Sense", "Streamlit", "Excel Avançado"],
+    name: "etl_vendas.py",
+    tag: "PY",
+    code: [
+      "[c]# roda todo dia às 07:00 pelo n8n",
+      "[k]import[/] pandas [k]as[/] pd",
+      "[k]from[/] google.cloud [k]import[/] bigquery",
+      "",
+      "[k]def[/] [f]carregar_vendas[/](desde: str) -> pd.DataFrame:",
+      "    df = crm.[f]pedidos[/](desde=desde)",
+      '    df[[s]"valor"[/]] = df[[s]"valor"[/]].[f]astype[/](float)',
+      '    df = df.[f]drop_duplicates[/]([s]"pedido_id"[/])',
+      "    [k]return[/] [f]validar[/](df, regras=REGRAS)",
+      "",
+      'vendas = [f]carregar_vendas[/]([s]"2026-12-01"[/])',
+      'bq.[f]load_table_from_dataframe[/](vendas, [s]"vendas.diario"[/])',
+      '[f]avisar_time[/]([s]f"{len(vendas)} pedidos carregados"[/])',
+    ],
   },
   {
-    label: "Dados & Bancos",
-    tag: "data",
-    items: ["SQL", "SQL Server", "PostgreSQL", "MySQL", "BigQuery", "ETL", "Databricks"],
+    name: "metas.sql",
+    tag: "SQL",
+    code: [
+      "[c]-- meta x realizado por vendedor no mês",
+      "[k]SELECT[/] v.nome,",
+      "       [f]SUM[/](p.valor)            [k]AS[/] realizado,",
+      "       m.meta,",
+      "       [f]ROUND[/]([f]SUM[/](p.valor) / m.meta, 2) [k]AS[/] atingimento",
+      "[k]FROM[/] vendas.pedidos p",
+      "[k]JOIN[/] rh.vendedores v [k]USING[/] (vendedor_id)",
+      "[k]JOIN[/] metas.mensal m [k]USING[/] (vendedor_id)",
+      "[k]WHERE[/] p.data >= [f]DATE_TRUNC[/]([f]CURRENT_DATE[/](), [k]MONTH[/])",
+      "[k]GROUP BY[/] v.nome, m.meta",
+      "[k]ORDER BY[/] atingimento [k]DESC[/];",
+    ],
   },
   {
-    label: "Automação & Integração",
-    tag: "automation",
-    items: ["n8n", "Python", "RPA (Playwright/Selenium)", "APIs REST", "Webhooks", "FastAPI", "Google Workspace APIs"],
-  },
-  {
-    label: "IA & Processamento de Documentos",
-    tag: "ai",
-    items: ["LLMs (OpenAI, Gemini, Claude)", "OCR", "Parsing de PDF", "Assinatura ICP-Brasil"],
+    name: "webhook.py",
+    tag: "PY",
+    code: [
+      "[k]from[/] fastapi [k]import[/] FastAPI, Request",
+      "",
+      "app = [f]FastAPI[/]()",
+      "",
+      '[n]@app.post[/]([s]"/webhook/pedido"[/])',
+      "[k]async def[/] [f]novo_pedido[/](req: Request):",
+      "    dados = [k]await[/] req.[f]json[/]()",
+      '    [k]if not[/] [f]assinatura_valida[/](req): [k]return[/] {[s]"ok"[/]: [k]False[/]}',
+      '    fila.[f]enviar[/]([s]"pedidos"[/], dados)',
+      '    [k]return[/] {[s]"ok"[/]: [k]True[/]}',
+    ],
   },
 ];
 
+/** Esteira de integrações: [ícone, nome, descrição, latência em ms]. */
+export const integrations: Array<[string, string, string, number]> = [
+  ["n8n", "n8n", "Orquestra fluxos e webhooks", 14],
+  ["supabase", "Supabase", "Postgres, Auth e Storage", 9],
+  ["googlebigquery", "BigQuery", "Data warehouse e views", 38],
+  ["hubspot", "HubSpot", "CRM: contatos, negócios e MQL", 112],
+  ["superlogica", "Superlógica", "ERP financeiro via API", 88],
+  ["whatsapp", "Evolution API", "WhatsApp com respostas automáticas", 61],
+  ["meta", "Meta Ads API", "Campanhas e métricas", 96],
+  ["google", "Google Workspace", "Gmail, Agenda e Drive", 71],
+  ["claude", "Claude · MCP", "Agentes de IA com ferramentas", 230],
+  ["openai", "OpenAI", "Leitura de documentos com LLM", 180],
+  ["tribunal", "PJe e tribunais", "Peticionamento por robô", 640],
+  ["resend", "Resend", "E-mails transacionais", 52],
+  ["sentry", "Sentry", "Erros e alertas em produção", 44],
+  ["vercel", "Vercel", "Deploy a cada push", 33],
+  ["cloudflare", "Cloudflare", "DNS, CDN e Workers", 21],
+];
+
+export const dashboardDemo = {
+  title: "Painel comercial",
+  period: "dez · 2026",
+  months: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+  values: [42, 50, 46, 58, 55, 63, 60, 70, 66, 78, 74, 96],
+  revenue: 1.28,
+  goal: 87,
+};
+
+export const rpaDemo = {
+  title: "Robô de peticionamento",
+  url: "tribunal.jus.br/peticionamento",
+  steps: [
+    { label: "Abrir o portal do tribunal", time: "2,1s", ms: 900 },
+    { label: "Login com certificado A1", time: "3,4s", ms: 1100 },
+    { label: "Código 2FA automático", time: "0,9s", ms: 600 },
+    { label: "Anexar petição e 4 docs", time: "6,2s", ms: 1300 },
+    { label: "Protocolo gerado", time: "0,8s", ms: 600 },
+  ],
+};
+
+/** Campos extraídos: [chave, valor JSON, linha do documento destacada (-1 = nenhuma)]. */
+export const iaDemo: Array<[string, string, number]> = [
+  ["tipo", '"nota_fiscal"', 1],
+  ["cnpj", '"12.345.678/0001-90"', 2],
+  ["valor", "4820.50", 5],
+  ["vencimento", '"2026-12-20"', 6],
+  ["centro_custo", '"marketing"', 8],
+  ["confianca", "0.98", -1],
+];
+
+/* ───────────── Com o que eu trabalho (cartas) ───────────── */
+
+export const stackSection = {
+  kicker: "Stack",
+  title: { before: "Com o que ", muted: "eu trabalho." },
+  text: "As ferramentas por trás dos pipelines, painéis e robôs que eu coloco no ar. Passe o mouse nas cartas.",
+};
+
+/** [ícone, nome, descrição, cor da marca no hover] */
+export const stack: Array<[string, string, string, string]> = [
+  ["n8n", "n8n", "Fluxos que integram APIs, webhooks e orquestram processos.", "#EA4B71"],
+  ["python", "Python", "Automação, ETL e APIs: o que ninguém quer fazer na mão.", "#3776AB"],
+  ["claude", "Claude", "Agentes e MCP para extrair dados e automatizar análises.", "#D97757"],
+  ["powerbi", "Power BI", "Dashboards com DAX avançado e modelagem para a decisão.", "#F2C811"],
+  ["googlebigquery", "BigQuery", "Data warehouse com tabelas, views e agregações.", "#669DF6"],
+  ["playwright", "Playwright", "RPA em sites sem API: certificado, 2FA e upload.", "#2EAD33"],
+  ["supabase", "Supabase", "PostgreSQL, Auth e Storage para apps e robôs.", "#3FCF8E"],
+  ["fastapi", "FastAPI", "Microsserviços e webhooks rápidos e tipados.", "#009688"],
+  ["hubspot", "HubSpot", "CRM integrado ao BI: contatos, negócios e MQL.", "#FF7A59"],
+  ["nextdotjs", "Next.js", "Painéis e sistemas internos com React no ar.", "#ffffff"],
+  ["pandas", "Pandas", "Tratamento, limpeza e validação de dados em escala.", "#E70488"],
+  ["sqlserver", "SQL Server", "Consultas, views e procedures que alimentam o BI.", "#CC2927"],
+  ["postgresql", "PostgreSQL", "Banco relacional com modelagem limpa e índices certos.", "#4169E1"],
+  ["openai", "OpenAI", "LLMs para ler, classificar e responder documentos.", "#ffffff"],
+  ["googlegemini", "Gemini", "Modelos multimodais para OCR e documentos.", "#8E75B2"],
+  ["streamlit", "Streamlit", "Apps analíticos internos em poucas horas.", "#FF4B4B"],
+  ["vercel", "Vercel", "Deploy contínuo dos painéis a cada push.", "#ffffff"],
+  ["docker", "Docker", "Robôs e serviços isolados, iguais do dev à produção.", "#2496ED"],
+  ["git", "Git", "Versionamento e revisão de tudo que vai para produção.", "#F05032"],
+];
+
+/* ───────────── Projetos ───────────── */
+
+export const projectsSection = {
+  kicker: "Projetos",
+  title: { before: "Meus ", muted: "projetos." },
+  text: "Produtos meus e sistemas que construí no trabalho. Nos da inChurch, os números e nomes das telas são fictícios.",
+};
+
 export type Project = {
-  id: string;
+  slug: string;
+  category: string;
   title: string;
-  category: "RPA + IA" | "RPA" | "ETL" | "Automação" | "BI" | "Data App";
-  year: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  // Os 3 nós do fluxo: entrada → processo → saída
-  flow: { in: string; process: string; out: string };
-  // Métrica de impacto em destaque (curta). Deixe "" para esconder.
-  metric: string;
-  metricLabel: string;
-  stack: string[];
-  // APIs e serviços integrados (destaque). Deixe [] para esconder a seção.
-  apis: string[];
-  // Mídia opcional (print/vídeo do fluxo). Salve o arquivo em /public.
-  // Ex.: { type: "image", src: "/fluxos/nf-pj.png", caption: "Fluxo no n8n" }
-  // Ex.: { type: "video", src: "/fluxos/cartao.mp4" }
-  media?: { type: "image" | "video"; src: string; caption?: string };
-  // Diagrama de fluxo (destilado do workflow real no n8n). Opcional.
-  diagram?: FlowDiagram;
-  featured: boolean;
-};
-
-export type FlowStageKind = "trigger" | "process" | "ai" | "decision" | "output" | "notify";
-
-export type FlowStage = {
-  label: string;
-  detail?: string;
-  kind: FlowStageKind;
-  // anotações de ramificação (ex.: "Notifica se inválido")
-  branch?: string;
-};
-
-export type FlowDiagram = {
-  // fontes paralelas de entrada que convergem para o início (opcional)
-  sources?: string[];
-  stages: FlowStage[];
-  // escala real do workflow no n8n (dá credibilidade)
-  nodeCount?: number;
-  connectionCount?: number;
-  // texto do botão de simulação (default: "Executar workflow")
-  runLabel?: string;
-  // rótulo do rodapé; quando definido, substitui o "X nós no n8n"
-  scaleLabel?: string;
+  titleMuted: string;
+  /** Telas em public/projetos/<nome>.webp (as com "-m-" são de celular). */
+  shots: string[];
+  description: string;
+  tags: string[];
+  site?: { label: string; href: string };
+  note?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "nf-pj",
-    title: "Emissão de Notas Fiscais de PJ",
-    category: "RPA + IA",
-    year: "2026",
-    summary:
-      "Pipeline que recebe, valida e arquiva ~80 notas fiscais por mês de forma totalmente automática, com extração de dados por IA.",
-    problem:
-      "A recepção, validação e arquivamento de notas fiscais de prestadores PJ era 100% manual: conferir e-mails, baixar PDFs de origens diferentes, validar CNPJ e renomear arquivo por arquivo seguindo um padrão de compliance.",
-    solution:
-      "Construí um fluxo no n8n que monitora a caixa de entrada, extrai o PDF por 4 caminhos diferentes (anexo, link, plataformas de contabilidade), usa IA (Gemini) para ler a competência da nota, valida o CNPJ contra a base de contratos e arquiva tudo renomeado no padrão correto no Google Drive.",
-    flow: {
-      in: "E-mail com NF",
-      process: "Extração + validação por IA",
-      out: "Arquivo padronizado no Drive",
-    },
-    metric: "~80/mês",
-    metricLabel: "notas processadas sem toque humano",
-    stack: ["n8n", "Gemini (IA)", "Google APIs", "OCR", "Headless Browser"],
-    apis: ["Gmail API", "Google Drive API", "Google Sheets API", "Google Gemini", "OCR.space"],
-    diagram: {
-      sources: ["Anexo direto", "E-mail encaminhado", "Link Contabilizei", "Link Confi", "Link genérico"],
-      stages: [
-        { kind: "trigger", label: "Gmail Trigger", detail: "Monitora a caixa de entrada em tempo real" },
-        { kind: "process", label: "Extração do PDF", detail: "Texto direto ou OCR como fallback para PDF imagem" },
-        { kind: "ai", label: "Gemini lê a competência", detail: "IA extrai o mês/ano de referência da nota" },
-        { kind: "decision", label: "Valida CNPJ + competência", detail: "Confere contra a base de contratos", branch: "Notifica responsável se inválido" },
-        { kind: "output", label: "Arquiva no Google Drive", detail: "Na pasta do mês correspondente" },
-        { kind: "ai", label: "Gemini renomeia no padrão", detail: "Gera o nome no formato de compliance" },
-      ],
-      nodeCount: 92,
-      connectionCount: 68,
-    },
-    featured: true,
+    slug: "peticionaaqui",
+    category: "Produto · SaaS jurídico",
+    title: "PeticionaAqui",
+    titleMuted: "",
+    shots: ["pa-home", "pa-calc", "pa-lote", "pa-mon", "pa-pet", "pa-mod", "pa-m-home", "pa-m-calc"],
+    description:
+      "Plataforma que protocola petições nos tribunais por robô. Mapeei PJe, eproc, Projudi e e-SAJ, com login por certificado digital, 2FA automático, fila de envios e painel para o escritório acompanhar cada protocolo.",
+    tags: ["Next.js", "Supabase", "Playwright", "Python", "Resend", "Sentry"],
+    site: { label: "Ver site", href: "https://peticionaaqui.com.br" },
   },
   {
-    id: "newlex",
-    title: "NewLex: Worker & RPA Jurídico",
-    category: "RPA",
-    year: "2026",
-    summary:
-      "Microsserviço de processamento de documentos + RPA que faz peticionamento eletrônico em tribunal, com certificado digital e 2FA.",
-    problem:
-      "Escritórios jurídicos perdem horas convertendo, assinando e protocolando documentos manualmente em sistemas de tribunais que não possuem API e exigem certificado digital e autenticação em duas etapas.",
-    solution:
-      "Desenvolvi um worker em FastAPI que converte documentos (PDF↔Word/Excel), aplica OCR, assina com certificado ICP-Brasil e anonimiza dados sensíveis. Em paralelo, um RPA em Playwright autentica no tribunal com certificado + 2FA e protocola as petições automaticamente.",
-    flow: {
-      in: "Documento + petição",
-      process: "Conversão, OCR, assinatura, RPA",
-      out: "Protocolo no tribunal",
-    },
-    metric: "9 tipos",
-    metricLabel: "de processamento de documento",
-    stack: ["Python", "FastAPI", "Playwright", "Supabase", "Tesseract OCR", "pyHanko"],
-    apis: ["Supabase (DB + Storage)", "PJe / Tribunal (peticionamento)", "Certificado ICP-Brasil"],
-    diagram: {
-      sources: ["PDF", "Word / Excel", "Documento escaneado"],
-      stages: [
-        { kind: "trigger", label: "Job na fila", detail: "Recebido via Supabase (webhook + polling)" },
-        { kind: "process", label: "Converte o documento", detail: "PDF ↔ Word/Excel, com OCR quando necessário" },
-        { kind: "process", label: "Anonimiza dados sensíveis", detail: "Tarja CPF, CNPJ, e-mail e telefone no PDF" },
-        { kind: "process", label: "Assina (ICP-Brasil)", detail: "Assinatura digital com certificado (pyHanko)" },
-        { kind: "decision", label: "RPA autentica no PJe", detail: "Playwright + certificado + 2FA (TOTP)", branch: "Resolve captcha e re-tenta" },
-        { kind: "output", label: "Protocola a petição", detail: "Retorna o número do protocolo" },
-      ],
-      runLabel: "Executar pipeline",
-      scaleLabel: "Python · FastAPI · Playwright",
-    },
-    featured: true,
+    slug: "fechamentos",
+    category: "BI & automação · inChurch",
+    title: "Fechamentos",
+    titleMuted: " & comissões",
+    shots: ["fechamentos-1", "fechamentos-2", "fechamentos-3", "fechamentos-4"],
+    description:
+      "App que fecha as vendas e o upsell do mês, calcula comissões e metas por canal (com férias proporcionais), confere preços contra a tabela e avisa divergências no grupo. Substituiu planilhas e fluxos soltos.",
+    tags: ["Next.js", "Supabase", "BigQuery", "n8n", "Vercel"],
+    note: "Sistema interno · telas com dados fictícios",
   },
   {
-    id: "cartao",
-    title: "Conciliação de Cartão Corporativo",
-    category: "ETL",
-    year: "2025",
-    summary:
-      "ETL que lê faturas de cartão em PDF, extrai e categoriza transações e calcula o rateio entre empresas. Reduzi de 3 horas para 1 minuto por fatura.",
-    problem:
-      "A conciliação das faturas de cartão corporativo (de bancos diferentes, cada um com um layout) era feita 100% à mão: a equipe lançava transação por transação numa planilha Excel e só depois calculava o rateio entre as empresas. Levava no mínimo 3 horas por fatura.",
-    solution:
-      "Montei um fluxo no n8n que detecta o upload do PDF, faz o parsing das transações lidando com os layouts de cada banco (datas, transações quebradas, IOF, compras internacionais), deduplica e gera automaticamente uma planilha Excel já com o rateio calculado.",
-    flow: {
-      in: "Fatura em PDF",
-      process: "Parsing + rateio automático",
-      out: "Excel conciliado",
-    },
-    metric: "3h → 1min",
-    metricLabel: "tempo por fatura",
-    stack: ["n8n", "Parsing de PDF", "JavaScript", "Google APIs"],
-    apis: ["Google Drive API", "Google Sheets API"],
-    diagram: {
-      sources: ["Fatura Santander (PDF)", "Fatura Itaú (PDF)"],
-      stages: [
-        { kind: "trigger", label: "Upload no Drive", detail: "Monitora a pasta de faturas" },
-        { kind: "process", label: "Extrai texto do PDF", detail: "Lê o conteúdo da fatura" },
-        { kind: "process", label: "Parsing das transações", detail: "Trata o layout de cada banco, IOF e compras internacionais" },
-        { kind: "process", label: "Calcula o rateio", detail: "Distribui os valores entre as empresas" },
-        { kind: "output", label: "Gera o Excel conciliado", detail: "A partir de um template e salva no Drive" },
-      ],
-      nodeCount: 14,
-      connectionCount: 13,
-    },
-    featured: true,
+    slug: "marketing",
+    category: "Dados de marketing · inChurch",
+    title: "Marketing",
+    titleMuted: " dash",
+    shots: ["marketing-1", "marketing-2", "marketing-3", "marketing-4"],
+    description:
+      "Painel de marketing que cruza HubSpot, Meta Ads e BigQuery: MQL por origem, conversão de lead em venda, custo por canal e investimento por mês, com carga diária automática.",
+    tags: ["BigQuery", "HubSpot", "Meta Ads API", "Next.js", "SQL"],
+    note: "Sistema interno · telas com dados fictícios",
   },
   {
-    id: "ferias",
-    title: "Alertas de Férias (Compliance CLT)",
-    category: "Automação",
-    year: "2025",
-    summary:
-      "Automação agendada que previne multas trabalhistas alertando gestores sobre férias a vencer, classificadas por urgência.",
-    problem:
-      "Férias não concedidas no prazo geram multa (art. 137 da CLT, com pagamento em dobro). Acompanhar dezenas de colaboradores numa planilha, manualmente, é arriscado e fácil de esquecer.",
-    solution:
-      "Criei uma automação no n8n que roda todo mês via agendamento, lê a base de colaboradores, classifica cada caso em 4 níveis de urgência, agrupa por gestor e dispara alertas por e-mail e chat, com log auditável de cada disparo.",
-    flow: {
-      in: "Base de colaboradores",
-      process: "Classificação por urgência",
-      out: "Alertas a gestores + log",
-    },
-    metric: "4 níveis",
-    metricLabel: "de urgência, agrupados por gestor",
-    stack: ["n8n", "Google Sheets", "Gmail API", "Google Chat", "Agendamento (CRON)"],
-    apis: ["Google Sheets API", "Gmail API", "Google Chat API"],
-    diagram: {
-      stages: [
-        { kind: "trigger", label: "Agendamento (dia 10, 08h)", detail: "Roda todo mês automaticamente" },
-        { kind: "process", label: "Lê o controle de férias", detail: "Planilha com todos os colaboradores" },
-        { kind: "decision", label: "Classifica por urgência", detail: "4 níveis: vencido, crítico, urgente, atenção", branch: "Sem alertas no mês: encerra" },
-        { kind: "process", label: "Agrupa por gestor", detail: "Monta a mensagem de cada gestor" },
-        { kind: "output", label: "Dispara alertas", detail: "E-mail (Gmail) + Google Chat" },
-        { kind: "process", label: "Registra log auditável", detail: "Histórico de cada disparo" },
-      ],
-      nodeCount: 13,
-      connectionCount: 10,
-    },
-    featured: false,
+    slug: "portal-colaborador",
+    category: "RH & DP · inChurch",
+    title: "Portal do",
+    titleMuted: " colaborador",
+    shots: ["dp-1", "dp-2", "dp-3", "dp-4"],
+    description:
+      "Sistema do DP com folha de pagamento, notas de PJ, férias, auxílio creche, vale-transporte, plano e odonto. O colaborador pede pelo portal e o DP aprova num lugar só, integrado à API do ERP financeiro.",
+    tags: ["Next.js", "Supabase", "Superlógica API", "Vercel"],
+    note: "Sistema interno · telas com dados fictícios",
   },
   {
-    id: "comissionamento",
-    title: "Comissionamento de Vendas PJ",
-    category: "ETL",
-    year: "2025",
-    summary:
-      "Pipeline que consulta o data warehouse, aplica metas escalonadas e gera o relatório mensal de comissões, padronizado e auditável.",
-    problem:
-      "O cálculo de comissões variáveis dependia de cruzar dados de fechamento de vendas com metas escalonadas manualmente, o que era lento e suscetível a erro.",
-    solution:
-      "Construí um pipeline que consulta os dados de fechamento no BigQuery, aplica as faixas de meta e os percentuais de comissão por faixa, e gera automaticamente a planilha mensal de pagamento.",
-    flow: {
-      in: "Dados no BigQuery",
-      process: "Faixas de meta + % por faixa",
-      out: "Relatório de pagamento",
-    },
-    metric: "",
-    metricLabel: "",
-    stack: ["BigQuery", "SQL", "JavaScript", "Excel"],
-    apis: ["Google BigQuery API", "Google Sheets API"],
-    diagram: {
-      sources: ["BigQuery: Fechamentos", "BigQuery: Setup liquidado", "BigQuery: Histórico de deals", "Sheets: Metas"],
-      stages: [
-        { kind: "trigger", label: "Webhook / manual", detail: "Dispara o cálculo do mês" },
-        { kind: "process", label: "Define o período", detail: "Mês/ano de referência" },
-        { kind: "process", label: "Consulta o BigQuery", detail: "Fechamentos, setup liquidado e histórico" },
-        { kind: "process", label: "Agrega o FYV por vendedor", detail: "First Year Value consolidado" },
-        { kind: "decision", label: "Cruza FYV com as metas", detail: "Aplica faixas de meta e % por faixa" },
-        { kind: "process", label: "Gera a planilha consolidada", detail: "Copia o template e preenche no Sheets" },
-        { kind: "output", label: "Planilha por vendedor", detail: "Uma aba por vendedor + resposta ao webhook" },
-      ],
-      nodeCount: 58,
-      connectionCount: 44,
-    },
-    featured: false,
+    slug: "newlex",
+    category: "Produto · software jurídico com IA",
+    title: "NewLex",
+    titleMuted: "",
+    shots: ["nl-home", "nl-s1", "nl-s2", "nl-m-home", "nl-s3", "nl-s4", "nl-s5", "nl-s6"],
+    description:
+      "Software jurídico que centraliza processos, prazos, clientes, financeiro e peticionamento. Por trás: robô em Playwright que protocola no PJe, eproc e e-SAJ com certificado e 2FA, worker em FastAPI com OCR, anonimização e assinatura ICP-Brasil, e a IA do escritório dentro do Claude e do ChatGPT via MCP.",
+    tags: ["Python", "FastAPI", "Playwright", "OCR", "MCP", "Supabase"],
+    site: { label: "Ver site", href: "https://newlex.com.br" },
   },
   {
-    id: "fechamentos-upsell",
-    title: "Fechamentos & Upsell de Vendas",
-    category: "ETL",
-    year: "2026",
-    summary:
-      "Plataforma que consolida, valida e visualiza os fechamentos de vendas e upsells, de fontes dispersas até um dashboard confiável, com um pipeline orquestrado que roda de hora em hora.",
-    problem:
-      "Os dados de vendas (novos fechamentos e upsells) ficavam espalhados entre o CRM, o ERP financeiro e planilhas de ajuste, sem uma fonte única confiável. Isso gerava divergências, retrabalho e falta de visibilidade para a liderança.",
-    solution:
-      "Construí um sistema orquestrado no n8n que roda de hora em hora em horário comercial: captura os deals do CRM e do ERP, consolida no BigQuery, aplica ajustes manuais auditáveis e valida cruzando as fontes (sinalizando divergências no Google Chat), além de calcular MRR e FYV. Um dashboard em Streamlit lê a tabela final e entrega KPIs e gráficos confiáveis.",
-    flow: {
-      in: "Deals (CRM + ERP)",
-      process: "Orquestração + validação (n8n)",
-      out: "Dashboard confiável (Streamlit)",
-    },
-    metric: "14",
-    metricLabel: "pipelines orquestrados de hora em hora",
-    stack: ["n8n", "Python", "Streamlit", "BigQuery", "Plotly", "Google OAuth"],
-    apis: ["Google BigQuery API", "HubSpot (CRM)", "ERP financeiro", "Google Sheets API", "Google Chat API"],
-    diagram: {
-      sources: ["HubSpot (CRM)", "ERP financeiro", "Ajustes manuais (Sheets)"],
-      stages: [
-        { kind: "trigger", label: "Agendamento (de hora em hora)", detail: "Roda em horário comercial, seg a sex" },
-        { kind: "process", label: "Captura deals e upsells", detail: "Do CRM e do ERP para o BigQuery" },
-        { kind: "process", label: "Consolida e mescla ajustes", detail: "Agrega e aplica ajustes manuais auditáveis" },
-        { kind: "decision", label: "Valida e concilia", detail: "Cruza as fontes e detecta divergências", branch: "Notifica no Google Chat" },
-        { kind: "process", label: "Calcula MRR e FYV", detail: "Métricas de receita por período" },
-        { kind: "output", label: "Atualiza o dashboard", detail: "Streamlit + BigQuery para a liderança" },
-      ],
-      runLabel: "Executar orquestrador",
-      scaleLabel: "n8n + Streamlit · 14 pipelines orquestrados",
-    },
-    featured: true,
-  },
-  {
-    id: "folha-pagamento",
-    title: "Folha de Pagamento",
-    category: "Data App",
-    year: "2026",
-    summary:
-      "Portal web interno para o RH consultar custo por colaborador, simular salários e gerenciar contratos PJ, lendo e escrevendo direto no BigQuery, com controle de acesso por página e auditoria completa.",
-    problem:
-      "O RH precisava de uma interface própria e segura para dados sensíveis de folha (remuneração, dados bancários), com controle de acesso por página e domínio próprio. A solução anterior, em Streamlit, não permitia login próprio nem esse nível de controle.",
-    solution:
-      "Reescrevi o dashboard em Next.js (App Router, com server components e server actions), com login Google restrito ao domínio da empresa e controle de acesso por página em três camadas. Inclui um motor de cálculo de impostos (INSS, IRRF, FGTS) validado, auditoria append-only de cada alteração e uma esteira de contratos PJ que move o Kanban sozinho via webhooks e arquiva o PDF assinado.",
-    flow: {
-      in: "Dados de folha (BigQuery)",
-      process: "App Next.js (acesso + auditoria)",
-      out: "Portal seguro do RH",
-    },
-    metric: "3 camadas",
-    metricLabel: "de segurança no acesso a dados sensíveis",
-    stack: ["Next.js", "React", "TypeScript", "BigQuery", "Auth.js", "Tailwind", "shadcn/ui"],
-    apis: ["Google BigQuery API", "Google OAuth", "Google Cloud Storage", "Contraktor (assinatura)", "Webhook (n8n)"],
-    diagram: {
-      stages: [
-        { kind: "trigger", label: "Login (Google OAuth)", detail: "Restrito ao domínio da empresa" },
-        { kind: "decision", label: "Controle de acesso por página", detail: "3 camadas: sidebar, página e server action" },
-        { kind: "process", label: "Lê os dados no BigQuery", detail: "Via server components" },
-        { kind: "process", label: "Simula custos e impostos", detail: "Motor INSS / IRRF / FGTS validado" },
-        { kind: "process", label: "Grava com auditoria", detail: "Server actions + log append-only" },
-        { kind: "output", label: "Esteira de contratos PJ", detail: "Webhooks movem o Kanban e arquivam o PDF assinado" },
-      ],
-      runLabel: "Executar fluxo",
-      scaleLabel: "Next.js + BigQuery · server actions & auditoria",
-    },
-    featured: false,
-  },
-  {
-    id: "bi-dashboard",
-    title: "Dashboards Analíticos de Vendas",
-    category: "BI",
-    year: "2024",
-    summary:
-      "Dashboards de KPIs de varejo (faturamento, lucro, ranking de vendedores e produtos) para apoiar a decisão da gestão.",
-    problem:
-      "A gestão não tinha visão consolidada de desempenho: faturamento, lucro bruto, volume de vendas e rankings ficavam espalhados em planilhas.",
-    solution:
-      "Modelei os dados e desenvolvi dashboards interativos com os principais indicadores de desempenho, com storytelling claro para a tomada de decisão: faturamento, lucro, quantidade de vendas e rankings de vendedores e produtos.",
-    flow: {
-      in: "Dados de vendas",
-      process: "Modelagem + DAX",
-      out: "Dashboard interativo",
-    },
-    metric: "",
-    metricLabel: "",
-    stack: ["Power BI", "DAX", "Power Query", "Modelagem de Dados"],
-    apis: [],
-    featured: false,
+    slug: "quill",
+    category: "App desktop",
+    title: "Quill",
+    titleMuted: "",
+    shots: ["quill-1", "quill-2", "quill-3", "quill-4"],
+    description:
+      "App de e-mail e agenda para Mac, feito em Tauri e React: Gmail, Google Agenda e iCloud numa caixa só, rápida e com atalhos de teclado, com atualização automática assinada.",
+    tags: ["Tauri", "React", "TypeScript", "Gmail API", "Google Calendar"],
+    note: "App pessoal · em uso diário",
   },
 ];
 
-export type Experience = {
-  org: string;
-  role: string;
-  period: string; // ex.: "2023 a 2024". Deixe "" para esconder.
-  description: string;
-  stack: string[];
+/* ───────────── Contribuições ───────────── */
+
+export const contributionsSection = {
+  kicker: "Contribuições",
+  title: { before: "Código ", muted: "todo dia." },
+  text: "Commits reais nos meus repositórios, pessoais e de trabalho, nos últimos 12 meses.",
+  filters: [
+    { id: "all", label: "Tudo" },
+    { id: "w", label: "Trabalho · inChurch" },
+    { id: "p", label: "Projetos pessoais" },
+  ] as const,
 };
 
-export const experience: Experience[] = [
+/* ───────────── Experiência ───────────── */
+
+export const experienceSection = {
+  kicker: "Experiência",
+  title: { before: "Onde eu ", muted: "já entreguei." },
+  text: "Do setor público à tecnologia: dados confiáveis, processo enxuto e decisão mais rápida.",
+};
+
+export type Job = {
+  org: string;
+  role: string;
+  from: string;
+  to: string;
+  year: string;
+  description: string;
+  activities: string[];
+  tags: string[];
+  /** Projetos ligados (slug de `projects`). */
+  related?: Array<{ label: string; slug: string }>;
+};
+
+export const experience: Job[] = [
   {
     org: "inChurch",
-    role: "Analista de Dados & Automação",
-    period: "", // <- adicione o período (ex.: "2025 a Atual")
+    role: "Analista de BI e Automação",
+    from: "03/2026",
+    to: "hoje",
+    year: "2026",
     description:
-      "Responsável por automações de processos de negócio e análise de dados. Construí pipelines em n8n e Python que eliminam trabalho manual (emissão de NF, conciliação de cartão, alertas de compliance) e relatórios financeiros sobre data warehouse (BigQuery), reduzindo horas de trabalho repetitivo e erro humano.",
-    stack: ["n8n", "Python", "BigQuery", "RPA", "Power BI", "APIs"],
+      "Workflows em n8n que integram APIs e orquestram processos críticos, pipelines no BigQuery e sistemas internos que tiraram o time das planilhas.",
+    activities: [
+      "Workflows em n8n integrando APIs e processos críticos",
+      "Pipelines no BigQuery com SQL: tabelas, views e agregações",
+      "Python (Pandas) validando dados antes do BI",
+      "Dashboards em Power BI e apps em Streamlit e Next.js",
+    ],
+    tags: ["n8n", "BigQuery", "SQL", "Python", "Power BI", "Next.js", "Supabase"],
+    related: [
+      { label: "Fechamentos & comissões", slug: "fechamentos" },
+      { label: "Marketing dash", slug: "marketing" },
+      { label: "Portal do colaborador", slug: "portal-colaborador" },
+    ],
+  },
+  {
+    org: "Controladoria Geral do Estado",
+    role: "Analista de Dados",
+    from: "03/2024",
+    to: "02/2026",
+    year: "2024",
+    description:
+      "Extração e transformação em PostgreSQL alimentando o Qlik Sense, com foco em qualidade e integridade dos dados para os relatórios analíticos.",
+    activities: [
+      "Extração e transformação em PostgreSQL para o Qlik Sense",
+      "Qualidade e integridade das bases",
+      "Suporte aos usuários e administração do Discourse",
+    ],
+    tags: ["PostgreSQL", "SQL", "Qlik Sense", "ETL", "Discourse"],
   },
   {
     org: "Finep",
-    role: "Analista de Dados",
-    period: "", // <- adicione o período (ex.: "2024 a Atual")
+    role: "Inovação e Pesquisa · Dados",
+    from: "10/2023",
+    to: "03/2024",
+    year: "2023",
     description:
-      "Apoio à análise e tratamento de dados com foco em extração, limpeza e organização para geração de insights. Desenvolvimento de dashboards interativos em Power BI e automação de tarefas com Python para manipulação de grandes volumes de dados.",
-    stack: ["Power BI", "Python", "ETL", "Excel"],
-  },
-  {
-    org: "Controladoria Geral do Estado (CGE)",
-    role: "Analista de BI / Dados",
-    period: "", // <- adicione o período
-    description:
-      "Extração e transformação de dados em PostgreSQL para alimentar relatórios analíticos no Qlik Sense, garantindo integridade e precisão. Suporte aos usuários e administração do fórum de discussões da CGE (plataforma Discourse).",
-    stack: ["PostgreSQL", "Qlik Sense", "SQL", "Discourse"],
+      "Análise e tratamento de dados: extração, limpeza e organização das informações, dashboards em Power BI e automações em Python.",
+    activities: [
+      "Dashboards no Power BI para acompanhamento",
+      "Automações em Python para grandes volumes de dados",
+      "Relatórios e controle das bases",
+    ],
+    tags: ["Power BI", "Python", "Pandas", "ETL"],
   },
 ];
 
-export const education = [
-  { title: "Bacharel em Análise de Dados de Alta Performance", org: "Graduação" },
-  { title: "Bacharel em Gestão da Tecnologia da Informação", org: "Graduação" },
-];
+export const education = [{ course: "Bacharel em Gestão da Tecnologia da Informação", date: "12/2025" }];
 
-export const certifications = [
+export const certificates = [
   "Formação completa Power BI + SQL Server",
-  "Xperiun: SQL Server, Modelagem de Dados e DAX Avançado",
+  "Xperiun · SQL Server, modelagem e DAX avançado",
   "Fundamentos do Databricks",
 ];
+
+/* ───────────── Contato e rodapé ───────────── */
+
+export const contact = {
+  kicker: "Contato",
+  title: { before: "Tem um processo manual ", muted: "sobrando?" },
+  text: "Me conta qual é. Se dá para automatizar, integrar ou virar painel, eu te mostro como.",
+};
+
+export const footer = {
+  tagline: ["Rio de Janeiro, Brasil", "Dados, automação e BI"],
+  copyright: "© 2026 Gabriel Vianna",
+  madeWith: "Feito com Next.js · no ar na Vercel",
+};

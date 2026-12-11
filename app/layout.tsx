@@ -1,43 +1,41 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import { profile } from "@/content/data";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-sans",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+const title = `${profile.name} · ${profile.title}`;
 
 export const metadata: Metadata = {
-  title: `${profile.name} · ${profile.role}`,
-  description: profile.subheadline,
+  title,
+  description: profile.description,
   openGraph: {
-    title: `${profile.name} · ${profile.role}`,
-    description: profile.subheadline,
+    title,
+    description: profile.description,
     type: "website",
+    locale: "pt_BR",
+    siteName: profile.name,
   },
+  twitter: { card: "summary", title, description: profile.description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${bricolage.variable} ${plexSans.variable} ${plexMono.variable}`}>
-      <body className="grain antialiased">{children}</body>
+    <html lang="pt-BR" className={`${geist.variable} ${geistMono.variable}`}>
+      {/* "intro" segura as animações do hero até a abertura terminar (components/Intro.tsx) */}
+      <body className="intro">
+        <noscript>
+          <style>{"#intro{display:none}body.intro .in{animation-play-state:running}"}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

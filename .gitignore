@@ -34,3 +34,6 @@ next-env.d.ts
 
 # config local de agentes (contém chave de API; NÃO versionar)
 .codex/
+
+# config local do gerador de commits (e-mails e repos de trabalho)
+scripts/commits.config.json

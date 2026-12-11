@@ -1,23 +1,34 @@
-import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { Skills } from "@/components/Skills";
-import { Projects } from "@/components/Projects";
-import { Experience } from "@/components/Experience";
 import { Contact } from "@/components/Contact";
+import { Contributions } from "@/components/Contributions";
+import { Delivery } from "@/components/Delivery";
+import { Experience } from "@/components/Experience";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Intro } from "@/components/Intro";
+import { Projects } from "@/components/Projects";
+import { RevealObserver } from "@/components/RevealObserver";
+import { Silk } from "@/components/Silk";
+import { Stack } from "@/components/Stack";
 
 export default function Home() {
   return (
     <>
-      <Nav />
+      <Intro />
+      <Silk />
+      <div className="grain" aria-hidden="true" />
       <main>
         <Hero />
         <About />
-        <Skills />
+        <Delivery />
+        <Stack />
         <Projects />
+        <Contributions />
         <Experience />
         <Contact />
       </main>
+      <Footer />
+      <RevealObserver />
     </>
   );
 }
