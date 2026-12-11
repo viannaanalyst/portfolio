@@ -450,5 +450,4 @@ export const contact = {
 export const footer = {
   tagline: ["Rio de Janeiro, Brasil", "Dados, automação e BI"],
   copyright: "© 2026 Gabriel Vianna",
-  madeWith: "Feito com Next.js · no ar na Vercel",
 };

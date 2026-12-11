@@ -35,7 +35,6 @@ export function Footer() {
       </div>
       <div className="cp">
         <span>{footer.copyright}</span>
-        <span>{footer.madeWith}</span>
       </div>
     </footer>
   );
