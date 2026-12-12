@@ -349,11 +349,6 @@ export const contributionsSection = {
   kicker: "Contribuições",
   title: { before: "Código ", muted: "todo dia." },
   text: "Commits reais nos meus repositórios, pessoais e de trabalho, nos últimos 12 meses.",
-  filters: [
-    { id: "all", label: "Tudo" },
-    { id: "w", label: "Trabalho · inChurch" },
-    { id: "p", label: "Projetos pessoais" },
-  ] as const,
 };
 
 /* ───────────── Experiência ───────────── */

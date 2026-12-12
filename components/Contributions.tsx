@@ -7,7 +7,6 @@ import { contributionsSection as S } from "@/content/data";
 import { easeOutCubic, prefersReducedMotion } from "@/lib/motion";
 import { SectionHeading } from "./SectionHeading";
 
-type Mode = (typeof S.filters)[number]["id"];
 type Day = { ds: string; m: number; d: number; w: number; p: number };
 
 const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -20,8 +19,6 @@ const DAYS: Day[] = (commits.days as Array<[string, number, number]>).map(([ds, 
   p,
 }));
 const WEEKS = Math.ceil(DAYS.length / 7);
-
-const valueOf = (x: Day, mode: Mode) => (mode === "w" ? x.w : mode === "p" ? x.p : x.w + x.p);
 
 /** Nível 0–4 pelos quartis dos dias com commit. */
 function levels(vals: number[]) {
@@ -65,13 +62,12 @@ function CountUp({ to, suffix = "", start }: { to: number; suffix?: string; star
 }
 
 export function Contributions() {
-  const [mode, setMode] = useState<Mode>("all");
   const [seen, setSeen] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; i: number } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const vals = useMemo(() => DAYS.map((x) => valueOf(x, mode)), [mode]);
+  const vals = useMemo(() => DAYS.map((x) => x.w + x.p), []);
   const lv = useMemo(() => levels(vals), [vals]);
   const st = useMemo(() => stats(vals), [vals]);
 
@@ -142,18 +138,9 @@ export function Contributions() {
       <div className="gh-top rv">
         <SectionHeading kicker={S.kicker} title={S.title} text={S.text} reveal={false} />
       </div>
-      <div className="ca-filters rv" role="group" aria-label="Filtrar commits">
-        {S.filters.map((f) => (
-          <button key={f.id} type="button" className={mode === f.id ? "on" : undefined} aria-pressed={mode === f.id} onClick={() => setMode(f.id)}>
-            {f.label}
-          </button>
-        ))}
-      </div>
       <div className="ca-card rv" ref={cardRef}>
         <div className="hm-scroll" ref={scrollRef}>
-          {/* key muda com o filtro: remonta a grade e repete a animação de entrada */}
           <div
-            key={mode}
             className="hm in"
             role="img"
             aria-label={`Mapa de calor: ${st.total.toLocaleString("pt-BR")} commits em ${st.active} dias nos últimos 12 meses`}
