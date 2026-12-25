@@ -1,7 +1,7 @@
 "use client";
 
 import { rpaDemo as R } from "@/content/data";
-import { BrandIcon } from "../Icon";
+import { BrandIcon, Check } from "../Icon";
 import { useDemo } from "./useDemo";
 
 export function RpaDemo() {
@@ -62,9 +62,7 @@ export function RpaDemo() {
         {R.steps.map((st) => (
           <div key={st.label} className="stp">
             <span className="ck">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
+              <Check />
             </span>
             <span className="nm">{st.label}</span>
             <span className="tm">—</span>

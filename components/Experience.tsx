@@ -2,16 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { certificates, education, experience, experienceSection as S } from "@/content/data";
-import { ArrowUpRight } from "./Icon";
+import { onScrollFrame, prefersReducedMotion } from "@/lib/motion";
+import { ArrowUpRight, Check } from "./Icon";
 import { SectionHeading } from "./SectionHeading";
-
-function Check() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
-    </svg>
-  );
-}
 
 /** Linha do tempo que acende conforme a rolagem. */
 export function Experience() {
@@ -23,33 +16,20 @@ export function Experience() {
     const rail = railRef.current;
     if (!host || !rail) return;
     const items = [...host.querySelectorAll<HTMLElement>(".it")];
-    let raf = 0;
-    const update = () => {
-      raf = 0;
+    return onScrollFrame(() => {
       const r = host.getBoundingClientRect();
       const mid = window.innerHeight * 0.6;
       const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
       rail.style.height = p * 100 + "%";
       items.forEach((it) => it.classList.toggle("on", it.getBoundingClientRect().top < mid));
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    });
   }, []);
 
   const goTo = (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => {
     const card = document.getElementById(`projeto-${slug}`);
     if (!card) return;
     e.preventDefault();
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const smooth = !prefersReducedMotion();
     // Os cards são sticky no desktop: a posição "presa" engana o scrollIntoView.
     // Calcula a posição natural somando a altura dos cards anteriores.
     const list = card.parentElement;

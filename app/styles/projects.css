@@ -7,25 +7,11 @@
 .mos-w::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.65));pointer-events:none;transition:opacity .5s}
 .proj:hover .mos-w::after{opacity:.35}
 .mos{position:absolute;inset:-35%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;transform:rotate(-16deg);filter:brightness(.72);transition:filter .6s}
-.proj:hover .mos{filter:brightness(1)}
 .col{display:flex;flex-direction:column;gap:16px;animation:colup 38s linear infinite}
 .col.dn{animation-name:coldn}
 @keyframes colup{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes coldn{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 .proj:hover .col{animation-duration:60s}
-.tl{border-radius:14px;border:1px solid #2a2a2a;background:#121212;padding:14px;min-height:150px;font-size:11px;color:#9a9a9a;overflow:hidden}
-.tl.lt{background:#ececec;border-color:#dcdcdc;color:#777}
-.tl h6{font-size:12px;font-weight:600;color:#eaeaea;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.tl.lt h6{color:#111}
-.tl h6 em{font-style:normal;font-family:var(--font-mono);font-size:9.5px;font-weight:400;padding:2px 6px;border-radius:5px;background:#1f1f1f;color:#aaa}
-.tl.lt h6 em{background:#d8d8d8;color:#333}
-.tl .big{font-size:26px;font-weight:700;letter-spacing:-.03em;color:#fafafa}.tl.lt .big{color:#0a0a0a}
-.tl .rw{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #222;white-space:nowrap}.tl.lt .rw{border-color:#d4d4d4}
-.tl .rw b{font-weight:500;color:#d4d4d4}.tl.lt .rw b{color:#222}
-.tl .bb{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:8px}.tl .bb i{flex:1;background:#333;border-radius:2px}.tl .bb i:last-child{background:#f2f2f2}.tl.lt .bb i{background:#bdbdbd}.tl.lt .bb i:last-child{background:#111}
-.tl .ln2{height:6px;border-radius:4px;background:#262626;margin:7px 0}.tl.lt .ln2{background:#d2d2d2}
-.tl .btn2{margin-top:10px;height:22px;border-radius:6px;background:#f2f2f2}.tl.lt .btn2{background:#111}
-.tl .ok{color:#fafafa}.tl.lt .ok{color:#000;font-weight:600}
 .pinfo{display:flex;flex-direction:column;padding:26px 14px 8px 0}
 .ptop{display:flex;justify-content:space-between;align-items:flex-start}
 .pcat{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}

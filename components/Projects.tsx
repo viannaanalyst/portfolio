@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { projects, projectsSection, type Project } from "@/content/data";
+import { onScrollFrame } from "@/lib/motion";
 import { ArrowUpRight } from "./Icon";
 import { SectionHeading } from "./SectionHeading";
 
@@ -48,9 +49,7 @@ export function Projects() {
     const list = listRef.current;
     if (!list) return;
     const cards = [...list.children] as HTMLElement[];
-    let raf = 0;
-    const update = () => {
-      raf = 0;
+    return onScrollFrame(() => {
       const wide = window.innerWidth >= 980;
       // Lê tudo antes de escrever (evita layout forçado a cada card). A escala
       // tem origem no topo, então `top` não muda; a altura vem do offsetHeight,
@@ -67,18 +66,7 @@ export function Projects() {
         c.style.transform = cover < 0 ? "" : `scale(${1 - cover * 0.06})`;
         c.style.filter = cover < 0 ? "" : `brightness(${1 - cover * 0.45})`;
       });
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    });
   }, []);
 
   return (

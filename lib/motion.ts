@@ -48,9 +48,6 @@ export function createScheduler() {
     });
 
   return {
-    get alive() {
-      return alive;
-    },
     get visible() {
       return visible;
     },
@@ -130,6 +127,26 @@ export function onceVisible(el: Element, fn: () => void, threshold = 0.25) {
   );
   io.observe(el);
   return () => io.disconnect();
+}
+
+/** Roda `fn` agora e a cada rolagem ou redimensionamento, no máximo uma vez por quadro. */
+export function onScrollFrame(fn: () => void) {
+  let raf = 0;
+  const onScroll = () => {
+    if (!raf)
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        fn();
+      });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  fn();
+  return () => {
+    cancelAnimationFrame(raf);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+  };
 }
 
 /* ---------- fim da intro (a esteira do hero só começa depois dela) ---------- */

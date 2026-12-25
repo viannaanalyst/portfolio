@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import commits from "@/content/commits.json";
 import { contributionsSection as S } from "@/content/data";
-import { easeOutCubic, prefersReducedMotion } from "@/lib/motion";
+import { easeOutCubic, onceVisible, prefersReducedMotion } from "@/lib/motion";
 import { SectionHeading } from "./SectionHeading";
 
 type Day = { ds: string; m: number; d: number; w: number; p: number };
@@ -74,17 +74,10 @@ export function Contributions() {
   useEffect(() => {
     const el = cardRef.current;
     if (!el) return;
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) {
-        setSeen(true);
-        io.disconnect();
-      }
-    }, { threshold: 0.2 });
-    io.observe(el);
     // No celular o mapa rola de lado: começa mostrando os meses mais recentes.
     const sc = scrollRef.current;
     if (sc) sc.scrollLeft = sc.scrollWidth;
-    return () => io.disconnect();
+    return onceVisible(el, () => setSeen(true), 0.2);
   }, []);
 
   useEffect(() => {

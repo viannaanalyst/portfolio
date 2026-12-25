@@ -29,7 +29,6 @@ export const profile = {
     { label: "Base:", value: "Rio de Janeiro" },
   ],
   introTagline: "dados · automação · BI",
-  location: "Rio de Janeiro, Brasil",
   photo: "/perfil.jpg",
   photoCaption: "Rio de Janeiro · BR",
   email: "gabrielmlvianna@gmail.com",
