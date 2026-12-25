@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "verificar": "node scripts/verificar.mjs",
-    "tipos": "node node_modules/typescript-7/bin/tsc --noEmit --incremental --tsBuildInfoFile .next/cache/tipos.tsbuildinfo"
+    "tipos": "next typegen && node node_modules/typescript-7/bin/tsc --noEmit --incremental --tsBuildInfoFile .next/cache/tipos.tsbuildinfo",
+    "postinstall": "npm rebuild typescript"
   },
   "dependencies": {
     "next": "^15.1.7",
